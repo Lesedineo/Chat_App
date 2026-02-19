@@ -6,7 +6,7 @@ services:
     autoDeploy: true
     dockerfilePath: server/Dockerfile
     region: oregon
-    repo: ""
+    repo: "https://github.com/Lesedineo/Chat_App"
     branch: main
     envVars:
       - key: JWT_SECRET
@@ -17,7 +17,7 @@ services:
   - type: static
     name: chat-frontend
     branch: main
-    repo: ""
+    repo: "https://github.com/Lesedineo/Chat_App"
     buildCommand: "cd client && npm ci && npm run build"
     publishPath: "client/dist"
     autoDeploy: true
