@@ -172,6 +172,63 @@ io.on("connection", (socket) => {
     io.to(u.room).emit("reaction", { messageId, counts });
     if (cb) cb({ ok: true });
   });
+
+  // Call event handlers
+  socket.on("call-initiate", ({ targetUsername, callType }, cb) => {
+    const u = users[socket.id];
+    if (!u) return;
+    // Broadcast call initiation to all users in the room
+    socket.to(u.room).emit("incoming-call", {
+      from: u.username,
+      fromId: socket.id,
+      callType, // "audio" or "video"
+    });
+    if (cb) cb({ ok: true });
+  });
+
+  socket.on("call-accept", ({ fromId }, cb) => {
+    const u = users[socket.id];
+    if (!u) return;
+    io.to(fromId).emit("call-accepted", {
+      from: u.username,
+      fromId: socket.id,
+    });
+    if (cb) cb({ ok: true });
+  });
+
+  socket.on("call-reject", ({ fromId }, cb) => {
+    const u = users[socket.id];
+    if (!u) return;
+    io.to(fromId).emit("call-rejected", {
+      from: u.username,
+    });
+    if (cb) cb({ ok: true });
+  });
+
+  socket.on("call-end", (cb) => {
+    const u = users[socket.id];
+    if (!u) return;
+    io.to(u.room).emit("call-ended", {
+      from: u.username,
+    });
+    if (cb) cb({ ok: true });
+  });
+
+  // WebRTC signaling
+  socket.on("offer", ({ to, offer }, cb) => {
+    io.to(to).emit("offer", { from: socket.id, offer });
+    if (cb) cb({ ok: true });
+  });
+
+  socket.on("answer", ({ to, answer }, cb) => {
+    io.to(to).emit("answer", { from: socket.id, answer });
+    if (cb) cb({ ok: true });
+  });
+
+  socket.on("ice-candidate", ({ to, candidate }, cb) => {
+    io.to(to).emit("ice-candidate", { from: socket.id, candidate });
+    if (cb) cb({ ok: true });
+  });
 });
 
 // Simple endpoint to list rooms (for client UI)

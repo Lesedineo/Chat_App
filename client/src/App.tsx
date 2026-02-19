@@ -1,13 +1,17 @@
 import React, { useEffect, useState } from "react";
 import Chat from "./components/Chat";
-import RoomsList from "./components/RoomsList";
-import UsersList from "./components/UsersList";
+import CallsSection from "./components/CallsSection";
+import ContactsSection from "./components/ContactsSection";
+import SettingsSection from "./components/SettingsSection";
+
+type Tab = "messages" | "calls" | "contacts" | "settings";
 
 export default function App() {
   const [username, setUsername] = useState("");
   const [room, setRoom] = useState("main");
   const [joined, setJoined] = useState(false);
   const [rooms, setRooms] = useState<string[]>(["main"]);
+  const [activeTab, setActiveTab] = useState<Tab>("messages");
 
   useEffect(() => {
     fetch("http://localhost:3000/rooms")
@@ -36,10 +40,10 @@ export default function App() {
               marginBottom: 12,
             }}
           >
-            <div className="logo">C</div>
+            <div className="logo">M</div>
             <div>
-              <h2 style={{ margin: 0 }}>Welcome to Chat</h2>
-              <div className="muted">Fast • Private • Real-time</div>
+              <h2 style={{ margin: 0 }}>Welcome to MyChat</h2>
+              <div className="muted">Connect instantly • Stay private</div>
             </div>
           </div>
 
@@ -92,30 +96,78 @@ export default function App() {
     <div className="app-shell">
       <div className="sidebar">
         <div className="brand">
-          <div className="logo">W</div>
+          <div className="logo">M</div>
           <h1>MyChat</h1>
         </div>
 
-        <div style={{ padding: 8 }}>
-          <input
-            placeholder="Search or start new chat"
-            className="control"
-            style={{ width: "100%" }}
-            onChange={() => {}}
-          />
+        {/* Navigation Tabs */}
+        <div className="nav-tabs">
+          <button
+            className={`nav-tab ${activeTab === "messages" ? "active" : ""}`}
+            onClick={() => setActiveTab("messages")}
+            title="Messages"
+          >
+            <i className="fas fa-comments"></i>
+            <span>Messages</span>
+          </button>
+          <button
+            className={`nav-tab ${activeTab === "calls" ? "active" : ""}`}
+            onClick={() => setActiveTab("calls")}
+            title="Calls"
+          >
+            <i className="fas fa-phone"></i>
+            <span>Calls</span>
+          </button>
+          <button
+            className={`nav-tab ${activeTab === "contacts" ? "active" : ""}`}
+            onClick={() => setActiveTab("contacts")}
+            title="Contacts"
+          >
+            <i className="fas fa-users"></i>
+            <span>Contacts</span>
+          </button>
+          <button
+            className={`nav-tab ${activeTab === "settings" ? "active" : ""}`}
+            onClick={() => setActiveTab("settings")}
+            title="Settings"
+          >
+            <i className="fas fa-cog"></i>
+            <span>Settings</span>
+          </button>
         </div>
 
-        <div style={{ overflow: "auto", maxHeight: "calc(100vh - 200px)" }}>
-          <RoomsList selected={room} onSelect={setRoom} />
-        </div>
+        {/* Messages content */}
+        {activeTab === "messages" && (
+          <>
+            <div style={{ padding: 8 }}>
+              <input
+                placeholder="Search conversations"
+                className="control"
+                style={{ width: "100%" }}
+                onChange={() => {}}
+              />
+            </div>
+            <div style={{ overflow: "auto", flex: 1 }}>
+              {/* RoomsList would go here in real app */}
+            </div>
+          </>
+        )}
 
-        <div style={{ padding: 8 }}>
-          <UsersList users={[]} />
-        </div>
+        {/* Settings/Info footer */}
+        {activeTab !== "settings" && (
+          <div style={{ padding: 8, borderTop: "1px solid var(--border-lighter)" }}>
+            <div style={{ fontSize: 12, color: "var(--text-muted)", textAlign: "center" }}>
+              Logged in as <strong>{username}</strong>
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="main">
-        <Chat username={username} room={room} onRoomChange={setRoom} />
+        {activeTab === "messages" && <Chat username={username} room={room} onRoomChange={setRoom} />}
+        {activeTab === "calls" && <CallsSection username={username} />}
+        {activeTab === "contacts" && <ContactsSection />}
+        {activeTab === "settings" && <SettingsSection username={username} setUsername={setUsername} />}
       </div>
     </div>
   );
