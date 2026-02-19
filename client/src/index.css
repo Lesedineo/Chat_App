@@ -748,3 +748,646 @@ body {
 .animate-slide-in {
   animation: slide-in-right 0.2s ease;
 }
+
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* TABLET (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 280px;
+  }
+
+  .bubble {
+    max-width: 75%;
+  }
+
+  .join-panel {
+    max-width: 320px;
+    margin: 40px auto;
+    padding: 24px;
+  }
+
+  .topbar {
+    padding: 10px 16px;
+  }
+
+  .topbar .brand h1 {
+    font-size: 14px;
+  }
+
+  .messages {
+    padding: 12px 16px;
+  }
+
+  .composer {
+    padding: 10px 16px;
+    gap: 8px;
+  }
+}
+
+
+/* MOBILE (max-width: 768px) */
+@media (max-width: 768px) {
+  /* LAYOUT: STACK VERTICALLY */
+  .app-shell {
+    flex-direction: column;
+    height: 100vh;
+  }
+
+  /* SIDEBAR: HIDE BY DEFAULT, FULL HEIGHT WHEN SHOWN */
+  .sidebar {
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    border-right: none;
+    border-bottom: 1px solid var(--border-lighter);
+    transition: max-height 0.3s ease;
+  }
+
+  .sidebar.open {
+    max-height: 60vh;
+  }
+
+  /* MAIN CONTENT: FULL WIDTH */
+  .main {
+    flex: 1;
+    width: 100%;
+  }
+
+  /* NAVIGATION TABS: SMALLER FONT, PADDING */
+  .nav-tabs {
+    padding: 6px;
+    gap: 2px;
+  }
+
+  .nav-tab {
+    padding: 8px 6px;
+    font-size: 10px;
+    gap: 4px;
+    min-height: 50px;
+  }
+
+  .nav-tab i {
+    font-size: 16px;
+  }
+
+  .nav-tab span {
+    font-size: 9px;
+  }
+
+  /* BRAND/HEADER */
+  .brand {
+    padding: 10px 12px;
+  }
+
+  .logo {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .brand h1 {
+    font-size: 16px;
+  }
+
+  /* TOPBAR: COMPACT */
+  .topbar {
+    padding: 10px 12px;
+  }
+
+  .topbar .logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .topbar .brand h1 {
+    font-size: 14px;
+  }
+
+  .topbar .muted {
+    font-size: 11px;
+  }
+
+  .call-btn {
+    font-size: 16px;
+    padding: 6px 8px;
+  }
+
+  /* MESSAGES: ADJUST PADDING */
+  .messages {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  /* MESSAGE BUBBLE: WIDER ON MOBILE */
+  .bubble {
+    max-width: 85%;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .bubble .meta {
+    font-size: 10px;
+  }
+
+  .time {
+    font-size: 10px;
+  }
+
+  /* MESSAGE ROW: ADJUST AVATAR */
+  .message-row {
+    gap: 8px;
+  }
+
+  .conv-left .avatar,
+  .message-row .avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+
+  /* COMPOSER: FULL WIDTH, TOUCH-FRIENDLY */
+  .composer {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .composer button {
+    font-size: 18px;
+    padding: 6px;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .input {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .send-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  /* CONTROL INPUTS: TOUCH-FRIENDLY */
+  .control {
+    padding: 12px 14px;
+    font-size: 14px;
+    min-height: 44px;
+  }
+
+  /* JOIN PANEL: FULL WIDTH MARGIN */
+  .join-panel {
+    max-width: calc(100% - 32px);
+    margin: 40px 16px;
+    padding: 24px;
+  }
+
+  .join-panel h2 {
+    font-size: 20px;
+  }
+
+  /* STORY AVATARS */
+  .story-avatar {
+    width: 50px;
+    height: 50px;
+    font-size: 16px;
+  }
+
+  .story-avatar::after {
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+  }
+
+  /* ROOMS LIST: ADJUST SPACING */
+  .rooms-list h3 {
+    margin: 10px 12px;
+    font-size: 11px;
+  }
+
+  .room-item {
+    padding: 8px 6px;
+    margin: 0 6px;
+  }
+
+  .last-msg {
+    max-width: 120px;
+    font-size: 11px;
+  }
+
+  .conv-right .muted {
+    font-size: 11px;
+  }
+
+  /* CONTACTS/SETTINGS/CALLS SECTIONS */
+  .section-header {
+    padding: 12px 12px;
+    font-size: 14px;
+  }
+
+  .contact-list,
+  .calls-list,
+  .settings-form {
+    padding: 0 12px 12px 12px;
+  }
+
+  .contact-item,
+  .call-item {
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  .setting-toggle {
+    padding: 12px;
+  }
+}
+
+
+/* SMALL PHONES (max-width: 480px) */
+@media (max-width: 480px) {
+  /* NAVIGATION TABS: ICON ONLY */
+  .nav-tab span {
+    display: none;
+  }
+
+  .nav-tab {
+    padding: 10px 4px;
+    min-height: 52px;
+  }
+
+  .nav-tabs {
+    padding: 4px;
+  }
+
+  /* BRAND TEXT: HIDE ON VERY SMALL SCREENS */
+  .brand h1 {
+    display: none;
+  }
+
+  .logo {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  /* TOPBAR: MINIMAL */
+  .topbar {
+    padding: 8px 10px;
+  }
+
+  .topbar .logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .topbar .brand h1 {
+    display: none;
+  }
+
+  .call-btn {
+    font-size: 14px;
+    padding: 4px 6px;
+  }
+
+  /* MESSAGES: MINIMAL PADDING */
+  .messages {
+    padding: 8px 10px;
+  }
+
+  .bubble {
+    max-width: 90%;
+    padding: 8px 10px;
+    font-size: 12px;
+    border-radius: 16px;
+  }
+
+  .bubble > div:last-child {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .time {
+    font-size: 9px;
+  }
+
+  /* COMPOSER: COMPACT */
+  .composer {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .composer button {
+    font-size: 16px;
+    padding: 4px;
+  }
+
+  .composer button i {
+    font-size: 16px;
+  }
+
+  .input {
+    padding: 9px 12px;
+    font-size: 13px;
+    border-radius: 18px;
+  }
+
+  .send-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  /* JOIN PANEL: VERY COMPACT */
+  .join-panel {
+    max-width: calc(100% - 20px);
+    margin: 30px 10px;
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .join-panel h2 {
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+
+  .join-panel .muted {
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+
+  .field {
+    margin-bottom: 12px;
+  }
+
+  .label {
+    font-size: 11px;
+  }
+
+  .control {
+    padding: 10px 12px;
+    font-size: 13px;
+    min-height: 40px;
+  }
+
+  /* STORIES: SMALLER */
+  .stories-section {
+    padding: 10px;
+  }
+
+  .story-avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .story-avatar::after {
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+  }
+
+  /* UNREAD BADGE: SMALLER */
+  .unread-badge {
+    padding: 3px 6px;
+    font-size: 10px;
+  }
+
+  /* AVATAR: SMALLER */
+  .avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .conv-left .avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* ROOMS LIST: COMPACT */
+  .rooms-list h3 {
+    margin: 8px 10px;
+    font-size: 10px;
+  }
+
+  .room-item {
+    padding: 8px 4px;
+    margin: 0 4px;
+  }
+
+  .last-msg {
+    max-width: 100px;
+    font-size: 10px;
+  }
+
+  /* SECTIONS */
+  .section-header {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+
+  .contact-list,
+  .calls-list,
+  .settings-form {
+    padding: 0 10px 10px 10px;
+  }
+
+  .contact-item,
+  .call-item {
+    padding: 8px;
+    margin-bottom: 8px;
+  }
+
+  .setting-toggle {
+    padding: 10px;
+  }
+
+  /* HIDE LONG TEXT */
+  .topbar .muted {
+    display: none;
+  }
+}
+
+
+/* LANDSCAPE MODE (THIN & WIDE) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .app-shell {
+    height: 100vh;
+  }
+
+  .sidebar {
+    max-height: none;
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .messages {
+    padding: 6px 12px;
+    gap: 4px;
+  }
+
+  .bubble {
+    max-width: 70%;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .bubble > div:last-child {
+    font-size: 12px;
+  }
+
+  .topbar {
+    padding: 6px 12px;
+  }
+
+  .composer {
+    padding: 6px 12px;
+  }
+
+  .input {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .send-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+
+/* OPTIMIZATIONS FOR INPUT/TOUCH */
+@media (hover: none) and (pointer: coarse) {
+  /* Touch device - no hover states */
+  .room-item:hover {
+    background: transparent;
+  }
+
+  .user-row:hover {
+    background: transparent;
+  }
+
+  .bubble:hover {
+    transform: none;
+  }
+
+  .call-btn:hover {
+    background: transparent;
+    transform: none;
+  }
+
+  .composer button:hover {
+    transform: none;
+  }
+
+  .send-btn:hover {
+    transform: none;
+  }
+
+  /* Touch-friendly button active states */
+  .call-btn:active {
+    opacity: 0.7;
+  }
+
+  .composer button:active {
+    opacity: 0.7;
+  }
+
+  .send-btn:active {
+    opacity: 0.8;
+  }
+}
+
+
+/* ===== MOBILE-SPECIFIC TOUCH OPTIMIZATIONS ===== */
+
+/* Prevent text selection on long press (mobile) */
+.bubble,
+.room-item,
+.contact-item,
+.call-item,
+.nav-tab,
+.user-row {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Allow text selection in input fields */
+.input,
+.control {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Optimize font rendering on mobile */
+html, body, #root {
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Improve input field on iOS */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+/* Prevent zoom on input focus (iOS) */
+@supports (-webkit-touch-callout: none) {
+  .input,
+  .control {
+    font-size: 16px;
+  }
+}
+
+/* Smooth scrolling for mobile */
+.messages,
+.rooms-list,
+.stories-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent unwanted zoom on double tap */
+button,
+.nav-tab,
+.call-btn,
+.send-btn,
+.room-item,
+.user-row {
+  touch-action: manipulation;
+}
+
+/* Safe area support for notched devices */
+@supports (padding: max(0px)) {
+  .topbar {
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+
+  .sidebar {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+
+  .messages {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+
+  .composer {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+}
