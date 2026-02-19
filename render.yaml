@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: chat-server
+    env: docker
+    plan: free
+    autoDeploy: true
+    dockerfilePath: server/Dockerfile
+    region: oregon
+    repo: ""
+    branch: main
+    envVars:
+      - key: JWT_SECRET
+        value: "REPLACE_WITH_STRONG_SECRET"
+      - key: CLIENT_URL
+        value: "https://your-site.netlify.app"
+
+  - type: static
+    name: chat-frontend
+    branch: main
+    repo: ""
+    buildCommand: "cd client && npm ci && npm run build"
+    publishPath: "client/dist"
+    autoDeploy: true
+    plan: free
+    envVars:
+      - key: VITE_API_URL
+        value: "https://your-backend.example.com"
+
+# Notes:
+# 1) Replace `repo` values with your Git repo HTTPS URL (e.g. https://github.com/you/repo).
+# 2) Update env var values in the Render dashboard after creation rather than committing secrets to git.
+# 3) The `chat-server` uses the provided `server/Dockerfile` so it will build as a Docker service.

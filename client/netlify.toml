@@ -1,0 +1,18 @@
+[build]
+  base = "/client"
+  publish = "dist"
+  command = "npm run build"
+
+[dev]
+  command = "npm run dev"
+  port = 5173
+
+[context.production.environment]
+  VITE_API_URL = "https://your-backend.example.com"
+
+[headers]
+  for = "/*"
+    [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer-when-downgrade"

@@ -4,7 +4,9 @@ const { Server } = require("socket.io");
 const cors = require("cors");
 
 const app = express();
-app.use(cors());
+// Allow configuring the allowed client origin via env var for deployment
+const CLIENT_URL = process.env.CLIENT_URL || "*";
+app.use(cors({ origin: CLIENT_URL }));
 app.use(express.json());
 
 // Auth routes
